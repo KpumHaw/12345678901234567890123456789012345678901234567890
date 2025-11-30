@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Різдвяний магазин 2025</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f5132, #198754);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 20px;
+      margin: 0 15px 40px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 40px;
+      padding: 0 15px;
+    }
+    .filter-btn {
+      padding: 12px 28px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #ffc107;
+      color: #000;
+      border-color: #ffc107;
+      transform: scale(1.05);
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+      color: #333;
+    }
+    .product-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    .img {
+      height: 290px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #dc3545;
+      color: white;
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .info {
+      padding: 18px;
+    }
+    .title {
+      font-size: 16px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      color: #212529;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .stars { color: #ffc107; font-size: 18px; }
+    .reviews { font-size: 13px; color: #666; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #d63384;
+    }
+    .old-price {
+      font-size: 16px;
+      color: #999;
+      text-decoration: line-through;
+    }
+    .discount {
+      background: #d63384;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      margin-top: 60px;
+      color: rgba(255,255,255,0.8);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Різдвяний магазин 2025</h1>
+    <p class="subtitle">Ялинки • Гірлянди • Прикраси • Святковий декор</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" data-category="all">Всі товари</button>
+    <button class="filter-btn" data-category="tree">Ялинки</button>
+    <button class="filter-btn" data-category="lights">Гірлянди</button>
+    <button class="filter-btn" data-category="decor">Прикраси</button>
+    <button class="filter-btn" data-category="other">Інше</button>
+  </div>
+
+  <div class="container">
+    <div class="product-grid" id="products"></div>
+  </div>
+
+  <footer>
+    © 2025 Різдвяний магазин • З любов’ю до свята
+  </footer>
+
+  <script>
+    const products = [
+      {cat:"tree", img:"https://images.unsplash.com/photo-1606836576981-c7c2b52f2e6a?w=800", badge:"NEW", title:"Штучна ялинка «Королівська» 210 см з шишками та ягодами...", stars:"★★★★☆", rating:"4.5 (1273)", price:"6 990 ₴", old:"9 990 ₴", disc:"-30%"},
+      {cat:"tree", img:"https://images.unsplash.com/photo-1542282088-0b220d360d5b?w=800", title:"Ялинка лита «Альпійська» 180 см зелена преміум...", stars:"★★★★★", rating:"4.9 (892)", price:"8 450 ₴"},
+      {cat:"tree", img:"https://images.unsplash.com/photo-1578662996442-48f58f2b8bc5?w=800", title:"Ялинка засніжена «Скандинавська» 150 см...", stars:"★★★★☆", rating:"4.6 (567)", price:"5 290 ₴", old:"7 200 ₴"},
+      {cat:"tree", img:"https://images.unsplash.com/photo-1572542706454-90c9b1efd4a0?w=800", title:"Міні ялинка в горщику 90 см з LED...", stars:"★★★★★", rating:"4.8 (1890)", price:"1 990 ₴"},
+      
+      {cat:"lights", img:"https://images.unsplash.com/photo-1607346701632-7d8443ac6633?w=800", badge:"ХІТ", title:"Гірлянда 500 LED тепле світло 30 м...", stars:"★★★★☆", rating:"4.7 (2104)", price:"1 290 ₴", old:"1 890 ₴"},
+      {cat:"lights", img:"https://images.unsplash.com/photo-1543589077-47d81606ab53?w=800", title:"Гірлянда-штора 3×3 м 600 LED холодне...", stars:"★★★★★", rating:"5.0 (3120)", price:"1 490 ₴"},
+      {cat:"lights", img:"https://images.unsplash.com/photo-1578496479603-94b9e7ee5ecb?w=800", title:"Гірлянда на батарейках 10 м мідний дріт...", stars:"★★★★☆", rating:"4.6 (876)", price:"399 ₴"},
+      {cat:"lights", img:"https://images.unsplash.com/photo-1607346701632-7d8443ac6633?w=800", title:"Фігура «Олень» світлодіодна 120 см вулична...", stars:"★★★★★", rating:"4.9 (543)", price:"4 990 ₴", old:"6 500 ₴", disc:"-23%"},
+
+      {cat:"decor", img:"https://images.unsplash.com/photo-1572542706454-90c9b1efd4a0?w=800", title:"Набір ялинкових куль 120 шт червоно-золоті...", stars:"★★★★★", rating:"4.8 (3421)", price:"1 799 ₴"},
+      {cat:"decor", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800", title:"Верхівка «Зірка» з підсвіткою 25 см...", stars:"★★★★☆", rating:"4.7 (987)", price:"690 ₴"},
+      {cat:"decor", img:"https://images.unsplash.com/photo-1515834028788-12ee9f8104d5?w=800", title:"Набір фігурок «Санта та сніговики» 12 шт...", stars:"★★★★★", rating:"4.9 (1201)", price:"1 250 ₴"},
+      {cat:"decor", img:"https://images.unsplash.com/photo-1607346701632-7d8443ac6633?w=800", title:"Банти червоні оксамитові великий розмір 20 шт...", stars:"★★★★☆", rating:"4.5 (456)", price:"890 ₴"},
+
+      {cat:"other", img:"https://images.unsplash.com/photo-1543589077-47d81606ab53?w=800", badge:"АКЦІЯ", title:"Різдвяний вінок на двері 50 см з шишками...", stars:"★★★★★", rating:"4.9 (2109)", price:"1 490 ₴", old:"2 200 ₴", disc:"-32%"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1607346701632-7d8443ac6633?w=800", title:"Проектор «Снігопад» світлодіодний для дому...", stars:"★★★★☆", rating:"4.6 (1345)", price:"2 990 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1578496479603-94b9e7ee5ecb?w=800", title:"Подарункові мішечки з вишивкою 50 шт...", stars:"★★★★★", rating:"5.0 (890)", price:"990 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1542282088-0b220d360d5b?w=800", title:"Адвент-календар дерев'яний з LED...", stars:"★★★★★", rating:"4.9 (2100)", price:"3 490 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1606836576981-c7c2b52f2e6a?w=800", title:"Свічки ароматичні «Різдвяна казка» 6 шт...", stars:"★★★★☆", rating:"4.7 (678)", price:"790 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1578662996442-48f58f2b8bc5?w=800", title:"Декоративні санки дерев'яні 80 см...", stars:"★★★★★", rating:"4.8 (432)", price:"2 850 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1515834028788-12ee9f8104d5?w=800", title:"Плед з оленями 200×150 см...", stars:"★★★★☆", rating:"4.6 (987)", price:"1 290 ₴"},
+      {cat:"other", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800", title:"Аромати для дому «Зима» набір 4×100 мл...", stars:"★★★★★", rating:"4.9 (543)", price:"1 190 ₴"},
+      {cat:"tree", img:"https://images.unsplash.com/photo-1543589077-47d81606ab53?w=800", title:"Настільна ялинка 60 см з прикрасами...", stars:"★★★★☆", rating:"4.5 (1876)", price:"990 ₴"},
+      {cat:"lights", img:"https://images.unsplash.com/photo-1572542706454-90c9b1efd4a0?w=800", title:"Гірлянда «Метеоритний дощ» 8 трубок...", stars:"★★★★★", rating:"4.9 (2987)", price:"1 890 ₴"},
+      {cat:"decor", img:"https://images.unsplash.com/photo-1607346701632-7d8443ac6633?w=800", title:"Скляні іграшки ручної роботи 15 шт...", stars:"★★★★★", rating:"5.0 (765)", price:"3 990 ₴"}
+    ];
+
+    const grid = document.getElementById('products');
+
+    function render(arr) {
+      grid.innerHTML = '';
+      arr.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.dataset.category = p.cat;
+
+        const badge = p.badge ? `<div class="badge">${p.badge}</div>` : '';
+        const oldPrice = p.old ? `<span class="old-price">${p.old}</span>` : '';
+        const discount = p.disc ? `<span class="discount">${p.disc}</span>` : '';
+
+        card.innerHTML = `
+          <div class="img" style="background-image:url('${p.img}')">${badge}</div>
+          <div class="info">
+            <div class="title">${p.title}</div>
+            <div class="rating">
+              <span class="stars">${p.stars}</span>
+              <span class="reviews">${p.rating}</span>
+            </div>
+            <div class="price-row">
+              <span class="price">${p.price}</span>
+              ${oldPrice}
+              ${discount}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.category;
+        const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+        render(filtered);
+      });
+    });
+
+    render(products); // початкове завантаження
+  </script>
+</body>
+</html>
